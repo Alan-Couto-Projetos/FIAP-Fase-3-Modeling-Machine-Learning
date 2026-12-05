@@ -53,3 +53,21 @@ Os testes finais não exigiram uma nova publicação no BigQuery nem o reprocess
 Esta documentação apresenta resultados agregados e sanitizados. Os relatórios brutos permanecem no ambiente local, evitando a exposição de credenciais, caminhos pessoais e microdados educacionais.
 
 A reprodução por clonagem e a execução do GitHub Actions constituem verificações posteriores à publicação inicial.
+
+## Publica??o e integra??o cont?nua
+
+| Indicador | Resultado |
+|---|---|
+| Commit inicial | 56347a2 |
+| Arquivos versionados no commit inicial | 109 |
+| Publica??o da branch main | Aprovada |
+| GitHub Actions | Aprovado |
+| Constru??o da imagem Docker | Aprovada |
+| Valida??o das depend?ncias | Aprovada |
+| Execu??o dos testes isolados | Aprovada |
+| Dura??o do workflow | 53 segundos |
+| Avisos do workflow | 1, aguardando revis?o |
+
+A execu??o remota corresponde aos testes selecionados
+pelo workflow, n?o ? regress?o integral de 151 testes
+nem ? execu??o completa do pipeline operacional.

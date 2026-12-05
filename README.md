@@ -135,7 +135,7 @@ O relatório de publicação registra os dez IDs de job e os resultados. Os núm
 
 O monitor é executado no host, independentemente dos consumidores. No modo `maintenance`, os serviços de processamento podem ficar parados intencionalmente; no modo `active`, espera-se que os cinco serviços de processamento estejam ativos. Os resultados são registrados em `reports/monitoring/monitor_state.json` e, quando há incidentes, `alerts.jsonl`. O monitor detectou cinco serviços parados em uma demonstração controlada, registrou cinco alertas sem repetir na rodada seguinte e executou três ciclos periódicos sem incidentes em manutenção. Os sete testes de monitoramento passaram localmente e na imagem Docker candidata.
 
-O responsável técnico pela engenharia de dados é o destinatário operacional: recebe o alerta, investiga logs/relatórios/offsets, identifica a causa, recupera a etapa afetada e confirma a normalização. A entrega SMTP real foi validada em 05/12/2026. Uma notificacao anteriormente pendente foi aceita pelo servidor SMTP e recebida pelo responsavel operacional. Tres ciclos posteriores confirmaram a deduplicacao do alerta, sem novos envios registrados. A execucao continua depende de o monitor permanecer ativo no host. Lag e DLQ são verificáveis por comandos Kafka; monitoramento automático dessas métricas e supervisão externa do próprio monitor não estão implementados. O host deve estar disponível para que o monitor funcione.
+O responsável técnico pela engenharia de dados é o destinatário operacional: recebe o alerta, investiga logs/relatórios/offsets, identifica a causa, recupera a etapa afetada e confirma a normalização. A entrega SMTP real foi validada em 05/12/2026. Uma notificacao anteriormente pendente foi aceita pelo servidor SMTP e recebida pelo responsavel operacional. Tres ciclos posteriores confirmaram a deduplicacao do alerta, sem novos envios registrados. A execu??o cont?nua depende de o monitor permanecer ativo no host. Lag e DLQ são verificáveis por comandos Kafka; monitoramento automático dessas métricas e supervisão externa do próprio monitor não estão implementados. O host deve estar disponível para que o monitor funcione.
 
 - [Runbook de monitoramento](docs/runbook_monitoramento.md)
 - [FinOps: medições, tarifas, estimativas e limitações](docs/finops.md)
@@ -182,8 +182,7 @@ Pré-requisitos: Docker Desktop e Compose, Python 3.11 para execução local, ac
 A versão consolidada ainda não foi publicada. Quando a publicação inicial for concluída, clone a URL real do novo repositório e escolha explicitamente o nome da pasta, evitando caminhos inconsistentes:
 
 ```powershell
-$repo = Read-Host "URL real do repositorio publicado"
-git clone $repo fase_3
+git clone https://github.com/Alan-Couto-Projetos/FIAP-Fase-3-Modeling-Machine-Learning.git fase_3
 cd fase_3
 ```
 

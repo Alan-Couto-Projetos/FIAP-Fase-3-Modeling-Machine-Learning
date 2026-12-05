@@ -64,4 +64,3 @@ diagnostico_*.jsonl
 **/*.db
 **/*.db-wal
 **/*.db-shm
-
