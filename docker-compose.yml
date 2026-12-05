@@ -1,0 +1,273 @@
+services:
+  
+  postgres:
+    image: postgres:17
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+  #
+  kafka:
+    image: apache/kafka:4.3.1
+    hostname: kafka
+    ports:
+      - "127.0.0.1:9092:9092"
+    environment:
+      KAFKA_BROKER_SESSION_TIMEOUT_MS: 30000
+      KAFKA_CONTROLLER_QUORUM_REQUEST_TIMEOUT_MS: 10000
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:29092,EXTERNAL://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --list >/dev/null 2>&1
+      interval: 30s
+      timeout: 20s
+      start_period: 60s
+      retries: 5
+    restart: unless-stopped
+
+  kafka-init:
+      image: apache/kafka:4.3.1
+      depends_on:
+        kafka:
+          condition: service_healthy
+      entrypoint: ["/bin/sh", "-c"]
+      command:
+        - |
+          set -e
+
+          /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server kafka:29092 \
+            --create --if-not-exists \
+            --topic ingestion.completed \
+            --partitions 1 \
+            --replication-factor 1
+
+          /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server kafka:29092 \
+            --create --if-not-exists \
+            --topic silver.published \
+            --partitions 1 \
+            --replication-factor 1
+
+          /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server kafka:29092 \
+            --create --if-not-exists \
+            --topic silver.dlq \
+            --partitions 1 \
+            --replication-factor 1
+
+          /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server kafka:29092 \
+            --create --if-not-exists \
+            --topic indicators.events \
+            --partitions 1 \
+            --replication-factor 1
+
+          /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server kafka:29092 \
+            --create --if-not-exists \
+            --topic indicators.dlq \
+            --partitions 1 \
+            --replication-factor 1
+
+          echo "Todos os topicos Kafka foram inicializados."
+
+          /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server kafka:29092 \
+            --list
+
+      restart: "no"
+
+  consumer:
+    build: .
+    command: python -m src.messaging.consumer
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  ingestion:
+    build: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    profiles:
+      - tools
+    entrypoint: ["python", "-m", "src.ingestion.ingestion_file"]
+ 
+  bronze-watcher:
+    build: .
+    working_dir: /app
+    command: python -m src.ingestion.watch_bronze
+    volumes:
+      - .:/app
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  silver-consumer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python -m src.messaging.silver_consumer
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      KAFKA_INGESTION_TOPIC: ingestion.completed
+      KAFKA_DLQ_TOPIC: silver.dlq
+      SILVER_MAX_ATTEMPTS: "3"
+      SILVER_RETRY_BACKOFF_SECONDS: "2"
+      SILVER_MIN_JOIN_MATCH_RATE: "0.95"
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+  gold-consumer:
+    build:
+      context: .
+    command: ["python", "-m", "src.messaging.gold_consumer"]
+    working_dir: /app
+    environment:
+      POSTGRES_DSN: ${POSTGRES_DSN:?Defina POSTGRES_DSN}
+      BATCH_DB_RUNTIME: docker
+      BATCH_DB_SCHEMA: ${BATCH_DB_SCHEMA:-operational}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      GOLD_KAFKA_TOPIC: silver.published
+      GOLD_KAFKA_GROUP_ID: gold-builder
+      GOLD_DUCKDB_MEMORY_LIMIT: 2GB
+      GOLD_DUCKDB_THREADS: "2"
+      LOG_LEVEL: INFO
+      # integração com o Google Cloud / BigQuery
+      GCP_PROJECT_ID: ${PROJECT_ID}
+      BIGQUERY_DATASET: ${BIGQUERY_DATASET}
+      BIGQUERY_LOCATION: ${BIGQUERY_LOCATION}
+      GOOGLE_APPLICATION_CREDENTIALS: /app/secrets/gcp-service-account.json
+      GOLD_ROOT: /app/data/gold
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./data/silver
+        target: /app/data/silver
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./data/silver_snapshots
+        target: /app/data/silver_snapshots
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./reports
+        target: /app/reports
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./secrets/gcp-service-account.json
+        target: /app/secrets/gcp-service-account.json
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+
+  indicator-gold-consumer:
+      build:
+        context: .
+        dockerfile: Dockerfile
+      command: python -m src.messaging.streaming.indicator_consumer
+      working_dir: /app
+      volumes:
+        - .:/app
+      environment:
+        KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+        KAFKA_INDICATORS_TOPIC: indicators.events
+        KAFKA_INDICATORS_DLQ_TOPIC: indicators.dlq
+        KAFKA_INDICATORS_GROUP: indicator-gold-consumer
+        STREAMING_DB: /app/data/gold_streaming/indicators.duckdb
+      depends_on:
+        kafka:
+          condition: service_healthy
+        kafka-init:
+          condition: service_completed_successfully
+      restart: "no"
+      stop_grace_period: 120s 
+
+volumes:
+  kafka_data:
+  postgres_data:

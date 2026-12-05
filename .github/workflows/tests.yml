@@ -1,0 +1,61 @@
+name: Testes da engenharia de dados
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes-isolados:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Construir imagem
+        run: docker build -t pipeline-testes:ci .
+
+      - name: Validar dependencias
+        run: |
+          docker run --rm --network none \
+            --entrypoint python \
+            pipeline-testes:ci \
+            -m pip check
+
+      - name: Executar testes isolados
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_bigquery_recovery.py \
+            test_bronze_recovery.py \
+            test_gold_consumer_flow.py \
+            test_gold_historical_equivalence.py \
+            test_monitoring.py \
+            test_publish_config.py \
+            test_quality_gate.py \
+            test_silver_consumer_flow.py \
+            test_silver_determinism.py \
+            test_silver_idempotency.py \
+            test_silver_reconciliation.py \
+            test_silver_snapshot.py \
+            test_streaming_reliability.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done

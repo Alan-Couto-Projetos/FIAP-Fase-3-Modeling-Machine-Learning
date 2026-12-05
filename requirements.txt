@@ -1,0 +1,10 @@
+confluent-kafka==2.16.0
+pandas==2.2.3
+duckdb==2.0.0
+python-dotenv==1.2.4
+google-cloud-bigquery==3.47.0
+google-api-core==2.44.0
+psycopg[binary]==3.3.9
+pyarrow==26.0.0
+db-dtypes==1.7.2
+google-cloud-bigquery-storage==2.42.0
