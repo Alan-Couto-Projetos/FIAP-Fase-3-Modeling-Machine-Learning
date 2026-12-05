@@ -2,7 +2,7 @@
 
 Base de engenharia de dados do Tech Challenge, preparada para a Fase 3 de Ciência de Dados e IA. O projeto integra dados educacionais do Inep disponibilizados pela Base dos Dados, trata arquivos em arquitetura Medallion e disponibiliza produtos analíticos em Parquet, DuckDB e BigQuery.
 
-**Estado desta revisão (05/12/2026):** base de engenharia de dados consolidada, com processamento batch e streaming validados, monitoramento operacional implementado, entrega SMTP real validada e dependências fixadas. A regressão acumulada de 151 testes foi aprovada em execuções complementares, incluindo integração real com PostgreSQL isolado. A integridade dos 29 arquivos operacionais foi confirmada por SHA256, sem divergências após os testes. A reprodução por clonagem e a execução do GitHub Actions serão verificadas após a publicação inicial. Os produtos analíticos e modelos de inteligência artificial pertencem à próxima fase do projeto.
+**Estado desta revisão (05/12/2026):** base de engenharia de dados consolidada, com processamento batch e streaming validados, monitoramento operacional implementado, entrega SMTP real validada e dependências fixadas. A regressão acumulada de 151 testes foi aprovada em execuções complementares, incluindo integração real com PostgreSQL isolado. A integridade dos 29 arquivos operacionais foi confirmada por SHA256, sem divergências. A publicação no GitHub, duas execuções do GitHub Actions e a reprodução independente com 115 testes isolados foram aprovadas. Os produtos analíticos e modelos de inteligência artificial pertencem à Fase 3 do projeto.
 
 ## 1. Contexto e metodologia educacional
 
@@ -135,7 +135,7 @@ O relatório de publicação registra os dez IDs de job e os resultados. Os núm
 
 O monitor é executado no host, independentemente dos consumidores. No modo `maintenance`, os serviços de processamento podem ficar parados intencionalmente; no modo `active`, espera-se que os cinco serviços de processamento estejam ativos. Os resultados são registrados em `reports/monitoring/monitor_state.json` e, quando há incidentes, `alerts.jsonl`. O monitor detectou cinco serviços parados em uma demonstração controlada, registrou cinco alertas sem repetir na rodada seguinte e executou três ciclos periódicos sem incidentes em manutenção. Os sete testes de monitoramento passaram localmente e na imagem Docker candidata.
 
-O responsável técnico pela engenharia de dados é o destinatário operacional: recebe o alerta, investiga logs/relatórios/offsets, identifica a causa, recupera a etapa afetada e confirma a normalização. A entrega SMTP real foi validada em 05/12/2026. Uma notificacao anteriormente pendente foi aceita pelo servidor SMTP e recebida pelo responsavel operacional. Tres ciclos posteriores confirmaram a deduplicacao do alerta, sem novos envios registrados. A execu??o cont?nua depende de o monitor permanecer ativo no host. Lag e DLQ são verificáveis por comandos Kafka; monitoramento automático dessas métricas e supervisão externa do próprio monitor não estão implementados. O host deve estar disponível para que o monitor funcione.
+O responsável técnico pela engenharia de dados recebe os alertas, investiga logs, relatórios e offsets, identifica a causa, recupera a etapa afetada e confirma a normalização. A entrega SMTP real foi validada em 05/12/2026. Uma notificação anteriormente pendente foi aceita pelo servidor SMTP e recebida pelo responsável operacional. Três ciclos posteriores confirmaram a deduplicação do alerta, sem novos envios registrados. A execução contínua depende de o monitor permanecer ativo no host. Lag e DLQ são verificáveis por comandos Kafka; o monitoramento automático dessas métricas e a supervisão externa do monitor não estão implementados.
 
 - [Runbook de monitoramento](docs/runbook_monitoramento.md)
 - [FinOps: medições, tarifas, estimativas e limitações](docs/finops.md)
@@ -179,14 +179,14 @@ fase_3/
 
 Pré-requisitos: Docker Desktop e Compose, Python 3.11 para execução local, acesso autorizado ao Google Cloud/BigQuery e os sete datasets de origem. Credenciais e dados individuais não devem ser publicados. O lock é referência da imagem Linux validada; a reprodução em Windows requer um ambiente virtual separado e verificação de compatibilidade.
 
-A versão consolidada ainda não foi publicada. Quando a publicação inicial for concluída, clone a URL real do novo repositório e escolha explicitamente o nome da pasta, evitando caminhos inconsistentes:
+A versão consolidada está publicada no GitHub. Para reproduzir o ambiente, execute os comandos abaixo:
 
 ```powershell
 git clone https://github.com/Alan-Couto-Projetos/FIAP-Fase-3-Modeling-Machine-Learning.git fase_3
 cd fase_3
 ```
 
-Durante as correções locais, use a pasta existente, sem executar a clonagem. O repositório anterior documentado em versões antigas não deve ser confundido com a versão consolidada que será publicada.
+A clonagem independente foi validada em 05/12/2026, no commit ecf7463, com 109 arquivos versionados, zero caminhos proibidos, build Docker aprovado e 115 testes isolados aprovados.
 
 Configure o `.env` local com as variáveis exigidas pelos módulos e Compose (por exemplo `PROJECT_ID`, `TABLE_ID`, `BIGQUERY_LOCATION`, `BIGQUERY_DATASET`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DSN`, `BATCH_DB_SCHEMA`). A DSN do consumidor Gold no Docker deve apontar para o serviço `postgres` na porta interna 5432; a conexão local usa o host e a porta mapeada. Disponibilize a credencial autorizada em `secrets/gcp-service-account.json` para a montagem somente leitura do Gold. Nunca inclua valores reais de segredos no README ou Git. A ingestão local também exige autenticação ADC válida.
 
@@ -254,7 +254,7 @@ A auditoria de integridade registrou:
 - Zero divergências temporais entre o histórico de eventos e os indicadores mais recentes.
 - Zero latências inválidas.
 
-O workflow de integração contínua foi implementado para executar testes isolados no GitHub Actions, sem disponibilizar credenciais ou microdados educacionais. Sua execução remota será validada após a publicação inicial.
+O workflow de integração contínua executa testes isolados no GitHub Actions, sem disponibilizar credenciais ou microdados. As duas primeiras execuções remotas foram aprovadas em 05/12/2026. Essas execuções não equivalem à regressão integral de 151 testes.
 
 A regressão acumulada não representa uma única execução contínua dos 151 testes, nem uma nova execução integral do pipeline em nuvem.
 

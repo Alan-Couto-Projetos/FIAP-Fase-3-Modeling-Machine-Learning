@@ -52,22 +52,63 @@ Os testes finais não exigiram uma nova publicação no BigQuery nem o reprocess
 
 Esta documentação apresenta resultados agregados e sanitizados. Os relatórios brutos permanecem no ambiente local, evitando a exposição de credenciais, caminhos pessoais e microdados educacionais.
 
-A reprodução por clonagem e a execução do GitHub Actions constituem verificações posteriores à publicação inicial.
+A reprodução independente e a integração contínua foram aprovadas.
 
-## Publica??o e integra??o cont?nua
+## Publicação e integração contínua
 
 | Indicador | Resultado |
 |---|---|
 | Commit inicial | 56347a2 |
-| Arquivos versionados no commit inicial | 109 |
-| Publica??o da branch main | Aprovada |
-| GitHub Actions | Aprovado |
-| Constru??o da imagem Docker | Aprovada |
-| Valida??o das depend?ncias | Aprovada |
-| Execu??o dos testes isolados | Aprovada |
-| Dura??o do workflow | 53 segundos |
-| Avisos do workflow | 1, aguardando revis?o |
+| Segundo commit | ecf7463 |
+| Arquivos versionados | 109 |
+| Publicação da branch main | Aprovada |
+| Primeiro GitHub Actions | Aprovado |
+| Segundo GitHub Actions | Aprovado |
+| Construção da imagem Docker | Aprovada |
+| Validação das dependências | Aprovada |
+| Execução dos testes isolados | Aprovada |
+| Duração do primeiro workflow | 53 segundos |
+| Warning identificado | Node.js 20 no checkout v4 |
+| Tratamento | Atualização para checkout v5 |
 
-A execu??o remota corresponde aos testes selecionados
-pelo workflow, n?o ? regress?o integral de 151 testes
-nem ? execu??o completa do pipeline operacional.
+A atualização do checkout deve ser confirmada
+pela próxima execução do workflow.
+
+A execução remota corresponde aos testes
+selecionados pelo workflow, não à regressão
+integral de 151 testes nem à execução
+completa do pipeline operacional.
+
+## Reprodução independente do repositório
+
+Validação realizada em 05/12/2026,
+a partir de uma nova clonagem da branch main,
+no commit ecf7463.
+
+| Indicador | Resultado |
+|---|---|
+| Clonagem independente | Aprovada |
+| Identidade dos commits | Aprovada |
+| Arquivos versionados | 109 |
+| Caminhos proibidos | 0 |
+| Build Docker sem cache | Aprovado |
+| Validação das dependências | Aprovada |
+| Módulos de testes executados | 13 |
+| Testes isolados aprovados | 115 |
+| Estado final do clone | Limpo |
+| Código de saída | 0 |
+
+Os testes foram executados em containers sem acesso
+à rede e sem montagem dos dados operacionais.
+
+A validação comprova a reprodução do
+ambiente de código e testes isolados, sem depender
+de credenciais, microdados ou volumes operacionais locais.
+
+A regressão acumulada de 151 testes foi validada
+separadamente, incluindo testes de integração
+com infraestrutura e dados de teste.
+
+As duas contagens representam escopos distintos
+de validação e não devem ser somadas
+como testes únicos.
