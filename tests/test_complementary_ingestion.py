@@ -24,7 +24,7 @@ class FakeClient:
         self.bad_schema = False
         self.null_key = False
 
-    def get_table(self, table):
+    def get_table(self, table, **kwargs):
         name = next(k for k, v in m.SOURCES.items() if v[0] == table)
         return NS(schema=fields(name), modified="2026-12-01", etag="synthetic")
 
@@ -164,6 +164,87 @@ class TestComplementaryIngestion(unittest.TestCase):
         self.assertEqual(r["status"], "bloqueado")
         self.assertFalse(r["integridade"]["preservados"])
         self.assert_no_snapshot()
+
+    def existing_jobs(self):
+        run_id = "a" * 32
+        original = self.root / "data/bronze_complementar" / f".staging_{run_id}"
+        original.mkdir(parents=True)
+        (original / "partial").write_bytes(b"preserve")
+        jobs = {}
+        for name in ("populacao", "pib", "escola"):
+            job_id = f"complementary_{run_id}_{name}"
+            job = self.client.query(m.canonical_sql(name), job_config={})
+            job.job_id = job_id
+            job.job_type = "query"
+            job.state = "DONE"
+            job.error_result = None
+            job.query = m.canonical_sql(name)
+            job.destination = "temporary-result"
+            job.maximum_bytes_billed = 15*m.MIB
+            jobs[job_id] = job
+        self.client.calls.clear()
+
+        class Missing(Exception):
+            pass
+
+        def get_job(job_id, **kwargs):
+            if job_id not in jobs:
+                raise Missing
+            return jobs[job_id]
+        self.client.get_job = get_job
+        return run_id, original, jobs, Missing
+
+    def test_recovery_reuses_three_jobs_only_queries_dictionary(self):
+        run_id, original, jobs, missing = self.existing_jobs()
+        r = self.run_extract(True, resume_run_id=run_id,
+                             allow_missing=["dicionario_censo"], not_found=(missing,))
+        self.assertEqual(r["status"], "ok")
+        self.assertEqual([x[0] for x in self.client.calls], ["dicionario_censo"]*2)
+        self.assertTrue(self.client.calls[0][1]["dry_run"])
+        self.assertFalse(self.client.calls[1][1].get("dry_run", False))
+        self.assertEqual(sum(x["job_reutilizado"] for x in r["consultas"]), 3)
+        self.assertTrue((original / "partial").is_file())
+        self.assertTrue((self.root / r["snapshot"] / "manifest.json").is_file())
+
+    def test_recovery_missing_without_permission_blocks(self):
+        run_id, original, jobs, missing = self.existing_jobs()
+        r = self.run_extract(True, resume_run_id=run_id, not_found=(missing,))
+        self.assertEqual(r["status"], "bloqueado")
+        self.assertEqual(self.client.calls, [])
+        self.assertTrue(original.is_dir())
+
+    def test_recovery_rejects_wrong_sql(self):
+        run_id, original, jobs, missing = self.existing_jobs()
+        next(iter(jobs.values())).query = "SELECT 1"
+        r = self.run_extract(True, resume_run_id=run_id,
+                             allow_missing=["dicionario_censo"], not_found=(missing,))
+        self.assertEqual(r["status"], "bloqueado")
+        self.assertEqual(self.client.calls, [])
+
+    def test_recovery_failed_job_does_not_resubmit(self):
+        run_id, original, jobs, missing = self.existing_jobs()
+        next(iter(jobs.values())).error_result = {"reason": "failed"}
+        r = self.run_extract(True, resume_run_id=run_id,
+                             allow_missing=["populacao", "dicionario_censo"],
+                             not_found=(missing,))
+        self.assertEqual(r["status"], "bloqueado")
+        self.assertEqual(self.client.calls, [])
+
+    def test_interrupt_preserves_checkpoint_without_rehash(self):
+        calls = []
+        def fingerprint(root):
+            calls.append(1)
+            return {"fixture": "before"}
+        def interrupt_writer(path, schema, batches):
+            path.write_bytes(b"partial")
+            raise KeyboardInterrupt
+        r = self.run_extract(True, writer=interrupt_writer, fingerprint=fingerprint)
+        self.assertEqual(r["status"], "interrompido")
+        self.assertFalse(r["publicado"])
+        self.assertEqual(len(calls), 1)
+        self.assertIsNone(r["integridade"]["preservados"])
+        self.assertTrue((self.root / "data/bronze_complementar" /
+                         (".staging_" + r["run_id"])).is_dir())
 
     @unittest.skipUnless(importlib.util.find_spec("pyarrow"), "PyArrow not installed")
     def test_actual_parquet_roundtrip(self):

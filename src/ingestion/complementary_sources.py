@@ -6,6 +6,7 @@ from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -146,36 +147,90 @@ def data_fingerprint(root):
 
 
 def extract(client, config_factory, location, root, *, execute=False,
-            writer=write_parquet, fingerprint=data_fingerprint):
+            writer=write_parquet, fingerprint=data_fingerprint,
+            resume_run_id=None, allow_missing=(), not_found=(), rpc_retry=None):
     """Always preflight all sources before submitting any billed query."""
-    run_id = uuid4().hex
+    run_id = resume_run_id or uuid4().hex
+    require(re.fullmatch(r"[a-f0-9]{32}", run_id), "Run ID invalido")
+    require(not resume_run_id or execute, "Recuperacao exige --execute")
+    require(not allow_missing or resume_run_id, "allow_missing exige recuperacao")
+    require(set(allow_missing) <= SOURCES.keys(), "Fonte desconhecida")
+    attempt = uuid4().hex
     reports = root / "reports" / "analytics" / "ingestion"
-    report_path = reports / f"ingestao_complementar_{run_id}.json"
+    report_path = reports / (
+        f"ingestao_complementar_{run_id}_recovery_{attempt}.json"
+        if resume_run_id else f"ingestao_complementar_{run_id}.json"
+    )
     base = root / "data" / "bronze_complementar"
-    staging = base / f".staging_{run_id}"
+    original = base / f".staging_{run_id}"
+    staging = (base / f".recovery_{run_id}_{attempt}" if resume_run_id else original)
     destination = base / "runs" / run_id
     report = {
         "run_id": run_id, "inicio_utc": now(), "modo": "execute" if execute else "dry_run",
         "status": "incompleto", "limite_bytes": LIMIT, "preco_referencia_usd_tib": PRICE,
         "consultas": [], "falhas": [], "publicado": False,
+        "recuperacao": bool(resume_run_id), "tentativa": attempt,
     }
     current = "preflight"
     before = None
+    def checkpoint():
+        write_json(report_path, report)
+
+    def progress(message):
+        print(message, flush=True)
+
+    rpc = {"retry": rpc_retry} if rpc_retry is not None else {}
+    recovered_jobs = {}
     try:
+        require(not destination.exists(), "Snapshot desse run ja publicado")
+        if resume_run_id:
+            require(original.is_dir() or (reports / f"ingestao_complementar_{run_id}.json").is_file(),
+                    "Execucao original nao localizada")
         queries = {}
         for name in SOURCES:
             current = name
             sql, digest = load_sql(root, name)
             queries[name] = sql
-            job = client.query(sql, location=location, job_config=config_factory(
-                dry_run=True, use_query_cache=False))
-            estimate = job.total_bytes_processed
-            cap = budget(estimate)
+            job_id = f"complementary_{run_id}_{name}"
+            existing = None
+            if resume_run_id:
+                progress(f"[{name}] Consultando Job ID existente")
+                try:
+                    existing = client.get_job(job_id, location=location, timeout=30, **rpc)
+                except not_found:
+                    require(name in allow_missing,
+                            f"Job ausente sem autorizacao para consulta nova: {name}")
+                if existing is not None:
+                    require(existing.job_id == job_id and existing.job_type == "query",
+                            "Identidade ou tipo do job divergente")
+                    require(existing.state == "DONE" and not existing.error_result,
+                            f"Job existente nao concluido com sucesso: {name}")
+                    require(existing.query.split() == sql.split(), "SQL do job divergente")
+                    require(existing.destination is not None, "Job sem destino")
+                    estimate = existing.total_bytes_processed
+                    cap = existing.maximum_bytes_billed
+                    require(type(estimate) is int and estimate >= 0, "Processamento ausente")
+                    require(type(cap) is int and cap > 0, "Limite original do job ausente")
+                    require(type(existing.total_bytes_billed) is int
+                            and 0 <= existing.total_bytes_billed <= cap,
+                            "Faturamento original fora do limite")
+                    recovered_jobs[name] = existing
+            if existing is None:
+                job = client.query(sql, location=location, timeout=60, **rpc,
+                                   job_config=config_factory(dry_run=True, use_query_cache=False))
+                estimate = job.total_bytes_processed
+                cap = budget(estimate)
             report["consultas"].append({
                 "fonte": name, "tabela": SOURCES[name][0],
                 "sql_sha256": digest, "bytes_estimados": estimate,
+                "origem_estimativa": "processamento_job_existente" if existing else "dry_run",
                 "maximum_bytes_billed": cap,
+                "job_id": job_id,
+                "job_reutilizado": existing is not None,
+                **({"bytes_processados": existing.total_bytes_processed,
+                    "bytes_faturados": existing.total_bytes_billed} if existing else {}),
             })
+            checkpoint()
         total = sum(x["bytes_estimados"] for x in report["consultas"])
         caps = sum(x["maximum_bytes_billed"] for x in report["consultas"])
         report.update(total_bytes_estimados=total, total_limites_bytes=caps,
@@ -187,18 +242,22 @@ def extract(client, config_factory, location, root, *, execute=False,
             return report, report_path
 
         current = "integridade_inicial"
+        progress("[integridade] Calculando hashes iniciais")
         before = fingerprint(root)
-        report["integridade"] = {"arquivos": len(before), "preservados": None}
+        report["integridade"] = {"arquivos": len(before), "preservados": None,
+                                 "escopo": "tentativa_atual"}
+        checkpoint()
         # Metadata is captured before extraction; modification timestamps do not
         # prove historical availability or guarantee a cross-table snapshot.
         for item in report["consultas"]:
             current = item["fonte"]
-            table = client.get_table(item["tabela"])
+            table = client.get_table(item["tabela"], timeout=30, **rpc)
             fields = {f.name: f for f in table.schema}
             columns = SOURCES[current][2]
             require(all(c in fields for c in columns), "Coluna de origem ausente")
             item["origem_metadata"] = {
                 "modificada_em": str(table.modified), "etag": table.etag,
+                "observada_em_utc": now(),
                 "schema": schema_info([fields[c] for c in columns]),
             }
 
@@ -208,16 +267,25 @@ def extract(client, config_factory, location, root, *, execute=False,
             _, folder, columns, keys, years = SOURCES[name]
             job_id = f"complementary_{run_id}_{name}"
             item["job_id"] = job_id
-            job = client.query(
-                queries[name], location=location, job_id=job_id, job_retry=None,
-                job_config=config_factory(use_query_cache=False,
-                                          maximum_bytes_billed=item["maximum_bytes_billed"]))
-            rows = job.result(page_size=PAGE_SIZE, job_retry=None)
+            checkpoint()
+            job = recovered_jobs.get(name)
+            if job is None:
+                progress(f"[{name}] Submetendo consulta autorizada")
+                job = client.query(
+                    queries[name], location=location, job_id=job_id, job_retry=None,
+                    timeout=60, **rpc,
+                    job_config=config_factory(use_query_cache=False,
+                                              maximum_bytes_billed=item["maximum_bytes_billed"]))
+            else:
+                progress(f"[{name}] Reutilizando resultado: {job_id}")
+            rows = job.result(page_size=PAGE_SIZE, job_retry=None, timeout=120, **rpc)
             item["bytes_processados"] = job.total_bytes_processed
             item["bytes_faturados"] = job.total_bytes_billed
             billed = item["bytes_faturados"]
             require(type(billed) is int and 0 <= billed <= item["maximum_bytes_billed"],
                     "Faturamento ausente ou acima do limite")
+            checkpoint()
+            progress(f"[{name}] Download: {rows.total_rows} registros esperados")
             fields = list(rows.schema)
             require([f.name for f in fields] == columns, "Schema de resultado divergente")
             require([(f.name, f.field_type) for f in fields] ==
@@ -243,6 +311,9 @@ def extract(client, config_factory, location, root, *, execute=False,
                             null_keys += 1
                     if batch:
                         yield batch
+                        item["linhas_recebidas"] = count
+                        progress(f"[{name}] {count}/{rows.total_rows} registros gravados")
+                        checkpoint()
 
             written = writer(path, fields, batches())
             require(count > 0 and count == written == rows.total_rows,
@@ -254,7 +325,10 @@ def extract(client, config_factory, location, root, *, execute=False,
                         chaves_ausentes=null_keys, arquivo=f"{folder}/data.parquet",
                         bytes_arquivo=path.stat().st_size, sha256=sha256(path),
                         schema=schema_info(fields))
+            checkpoint()
+            progress(f"[{name}] Parquet validado: {count} registros")
         current = "integridade_final"
+        progress("[integridade] Comparando hashes finais")
         report["integridade"]["preservados"] = fingerprint(root) == before
         require(report["integridade"]["preservados"], "Dados operacionais alterados")
         report["total_bytes_faturados"] = sum(x["bytes_faturados"] for x in report["consultas"])
@@ -265,6 +339,11 @@ def extract(client, config_factory, location, root, *, execute=False,
         write_json(staging / "manifest.json", report)
         destination.parent.mkdir(parents=True, exist_ok=True)
         staging.rename(destination)
+    except KeyboardInterrupt:
+        report.update(status="interrompido", publicado=False)
+        report.pop("snapshot", None)
+        report["falhas"].append({"etapa": current, "tipo": "KeyboardInterrupt",
+                                 "mensagem": "Interrompido; staging preservado."})
     except Exception as error:
         # Avoid persisting credential-bearing third-party exception text.
         report.update(status="bloqueado", publicado=False)
@@ -273,17 +352,20 @@ def extract(client, config_factory, location, root, *, execute=False,
                                  "mensagem": str(error) if isinstance(error, IngestionError)
                                  else "Consulte a etapa e o tipo de erro."})
     finally:
-        if before is not None and report["integridade"]["preservados"] is None:
+        # A cancellation must not start a second expensive hash pass.
+        if (before is not None and report["integridade"]["preservados"] is None
+                and report["status"] != "interrompido"):
             try:
                 report["integridade"]["preservados"] = fingerprint(root) == before
-            except OSError:
+            except KeyboardInterrupt:
+                report["status"] = "interrompido"
+                report["falhas"].append({"etapa": "integridade_final", "tipo": "KeyboardInterrupt"})
+            except (OSError, IngestionError):
                 report["integridade"]["preservados"] = None
-            except IngestionError:
-                report["integridade"]["preservados"] = None
-        if staging.exists():
-            shutil.rmtree(staging)
         report["fim_utc"] = report.get("fim_utc", now())
-        write_json(report_path, report)
+        checkpoint()
+        if staging.exists() and report["status"] != "interrompido" and not resume_run_id:
+            shutil.rmtree(staging)
     return report, report_path
 
 
@@ -291,11 +373,20 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true",
                         help="Autoriza consultas reais; padrao: somente dry-run")
+    parser.add_argument("--resume", metavar="RUN_ID", help="Reutiliza jobs de execucao anterior")
+    parser.add_argument("--allow-missing", action="append", choices=tuple(SOURCES),
+                        default=[], help="Autoriza nova consulta somente se o job desta fonte nao existir")
     args = parser.parse_args(argv)
+    if args.resume and not args.execute:
+        parser.error("--resume exige --execute")
+    if args.allow_missing and not args.resume:
+        parser.error("--allow-missing exige --resume")
     root = Path(__file__).resolve().parents[2]
     import os
     from dotenv import load_dotenv
     from google.cloud import bigquery
+    from google.api_core.exceptions import NotFound
+    from google.api_core.retry import Retry
 
     load_dotenv(root / ".env")
     project = os.getenv("PROJECT_ID")
@@ -306,7 +397,9 @@ def main(argv=None):
     client = bigquery.Client(project=project, location=location)
     try:
         report, path = extract(client, bigquery.QueryJobConfig, location, root,
-                               execute=args.execute)
+                               execute=args.execute, resume_run_id=args.resume,
+                               allow_missing=args.allow_missing, not_found=(NotFound,),
+                               rpc_retry=Retry(deadline=120))
     finally:
         client.close()
     print(json.dumps(report, indent=2, ensure_ascii=True))
