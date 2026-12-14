@@ -38,6 +38,7 @@ jobs:
             test_complementary_ingestion.py \
             test_complementary_silver.py \
             test_analytical_context.py \
+            test_ml_alunos.py \
             test_bigquery_recovery.py \
             test_bronze_recovery.py \
             test_gold_consumer_flow.py \
