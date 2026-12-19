@@ -47,6 +47,9 @@ jobs:
             test_eda_correlation.py \
             test_eda_association.py \
             test_eda_integrated_audit.py \
+            test_feature_policy.py \
+            test_feature_engineering.py \
+            test_ml_contract.py \
             test_bigquery_recovery.py \
             test_bronze_recovery.py \
             test_gold_consumer_flow.py \

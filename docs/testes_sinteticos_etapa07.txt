@@ -1,0 +1,36 @@
+test_aggregate_sql_on_synthetic_sqlite (test_feature_engineering.TestFeatureEngineering.test_aggregate_sql_on_synthetic_sqlite) ... ok
+test_cardinality (test_feature_engineering.TestFeatureEngineering.test_cardinality) ... ok
+test_duplicate_municipality (test_feature_engineering.TestFeatureEngineering.test_duplicate_municipality) ... ok
+test_formulas (test_feature_engineering.TestFeatureEngineering.test_formulas) ... ok
+test_negative_denominator (test_feature_engineering.TestFeatureEngineering.test_negative_denominator) ... ok
+test_nonfinite (test_feature_engineering.TestFeatureEngineering.test_nonfinite) ... ok
+test_null_ratio (test_feature_engineering.TestFeatureEngineering.test_null_ratio) ... ok
+test_outside_percent_domain (test_feature_engineering.TestFeatureEngineering.test_outside_percent_domain) ... ok
+test_policy_report_mutation (test_feature_engineering.TestFeatureEngineering.test_policy_report_mutation) ... ok
+test_relation_rejected (test_feature_engineering.TestFeatureEngineering.test_relation_rejected) ... ok
+test_school_scope (test_feature_engineering.TestFeatureEngineering.test_school_scope) ... ok
+test_unexpected_target (test_feature_engineering.TestFeatureEngineering.test_unexpected_target) ... ok
+test_weighted (test_feature_engineering.TestFeatureEngineering.test_weighted) ... ok
+test_wrong_cutoff (test_feature_engineering.TestFeatureEngineering.test_wrong_cutoff) ... ok
+test_wrong_lag (test_feature_engineering.TestFeatureEngineering.test_wrong_lag) ... ok
+test_wrong_year (test_feature_engineering.TestFeatureEngineering.test_wrong_year) ... ok
+test_zero_denominator (test_feature_engineering.TestFeatureEngineering.test_zero_denominator) ... ok
+test_contract_and_matrix (test_feature_policy.TestFeaturePolicy.test_contract_and_matrix) ... ok
+test_duplicate_inventory (test_feature_policy.TestFeaturePolicy.test_duplicate_inventory) ... ok
+test_duplicate_predictor (test_feature_policy.TestFeaturePolicy.test_duplicate_predictor) ... ok
+test_eda_hash_mismatch (test_feature_policy.TestFeaturePolicy.test_eda_hash_mismatch) ... ok
+test_historical_29_and_mutation (test_feature_policy.TestFeaturePolicy.test_historical_29_and_mutation) ... ok
+test_holdout_read (test_feature_policy.TestFeaturePolicy.test_holdout_read) ... ok
+test_no_holdout_needed_for_policy (test_feature_policy.TestFeaturePolicy.test_no_holdout_needed_for_policy) ... ok
+test_path_redirect (test_feature_policy.TestFeaturePolicy.test_path_redirect) ... ok
+test_pinned_changed_file (test_feature_policy.TestFeaturePolicy.test_pinned_changed_file) ... ok
+test_policy_open (test_feature_policy.TestFeaturePolicy.test_policy_open) ... ok
+test_quality_changed (test_feature_policy.TestFeaturePolicy.test_quality_changed) ... ok
+test_source_hash_mismatch (test_feature_policy.TestFeaturePolicy.test_source_hash_mismatch) ... ok
+test_unknown_and_leakage (test_feature_policy.TestFeaturePolicy.test_unknown_and_leakage) ... ok
+test_wrong_lag (test_feature_policy.TestFeaturePolicy.test_wrong_lag) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.012s
+
+OK
