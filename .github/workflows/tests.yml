@@ -41,6 +41,12 @@ jobs:
             test_ml_alunos.py \
             test_metas_futuras.py \
             test_analytical_gold_audit.py \
+            test_eda_profile.py \
+            test_eda_descriptive.py \
+            test_eda_visualization.py \
+            test_eda_correlation.py \
+            test_eda_association.py \
+            test_eda_integrated_audit.py \
             test_bigquery_recovery.py \
             test_bronze_recovery.py \
             test_gold_consumer_flow.py \
