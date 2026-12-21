@@ -1,0 +1,79 @@
+test_class_balance (test_grouped_splits.TestGroupedSplits.test_class_balance) ... ok
+test_contract_mutation (test_grouped_splits.TestGroupedSplits.test_contract_mutation) ... ok
+test_count_reconciliation (test_grouped_splits.TestGroupedSplits.test_count_reconciliation) ... ok
+test_duplicate_municipality (test_grouped_splits.TestGroupedSplits.test_duplicate_municipality) ... ok
+test_fold_without_class (test_grouped_splits.TestGroupedSplits.test_fold_without_class) ... ok
+test_imbalance_blocked (test_grouped_splits.TestGroupedSplits.test_imbalance_blocked) ... ok
+test_inner_outer_leakage (test_grouped_splits.TestGroupedSplits.test_inner_outer_leakage) ... ok
+test_invalid_counts (test_grouped_splits.TestGroupedSplits.test_invalid_counts) ... ok
+test_map_extra (test_grouped_splits.TestGroupedSplits.test_map_extra) ... ok
+test_map_invalid_fold (test_grouped_splits.TestGroupedSplits.test_map_invalid_fold) ... ok
+test_map_missing (test_grouped_splits.TestGroupedSplits.test_map_missing) ... ok
+test_municipality_id_invalid (test_grouped_splits.TestGroupedSplits.test_municipality_id_invalid) ... ok
+test_nested_coverage (test_grouped_splits.TestGroupedSplits.test_nested_coverage) ... ok
+test_real_scale_synthetic (test_grouped_splits.TestGroupedSplits.test_real_scale_synthetic) ... ok
+test_reproducibility_input_order (test_grouped_splits.TestGroupedSplits.test_reproducibility_input_order) ... ok
+test_single_class (test_grouped_splits.TestGroupedSplits.test_single_class) ... ok
+test_sql_aggregate_on_sqlite (test_grouped_splits.TestGroupedSplits.test_sql_aggregate_on_sqlite) ... ok
+test_too_few_groups (test_grouped_splits.TestGroupedSplits.test_too_few_groups) ... ok
+test_unknown_label_detected (test_grouped_splits.TestGroupedSplits.test_unknown_label_detected) ... ok
+test_wrong_year (test_grouped_splits.TestGroupedSplits.test_wrong_year) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.617s
+
+OK
+test_build (test_experimental_features.TestFeatures.test_build) ... ok
+test_configs (test_experimental_features.TestFeatures.test_configs) ... ok
+test_context (test_experimental_features.TestFeatures.test_context) ... ok
+test_extra (test_experimental_features.TestFeatures.test_extra) ... ok
+test_inf (test_experimental_features.TestFeatures.test_inf) ... ok
+test_masks (test_experimental_features.TestFeatures.test_masks) ... ok
+test_ratio (test_experimental_features.TestFeatures.test_ratio) ... ok
+test_target (test_experimental_features.TestFeatures.test_target) ... ok
+test_year (test_experimental_features.TestFeatures.test_year) ... ok
+test_zero (test_experimental_features.TestFeatures.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.092s
+
+OK
+test_clone (test_ml_preprocessing_pipeline.TestPipeline.test_clone) ... ok
+test_constant (test_ml_preprocessing_pipeline.TestPipeline.test_constant) ... ok
+test_drop_target (test_ml_preprocessing_pipeline.TestPipeline.test_drop_target) ... ok
+test_impute (test_ml_preprocessing_pipeline.TestPipeline.test_impute) ... ok
+test_no_leakage (test_ml_preprocessing_pipeline.TestPipeline.test_no_leakage) ... ok
+test_no_scale (test_ml_preprocessing_pipeline.TestPipeline.test_no_scale) ... ok
+test_scale (test_ml_preprocessing_pipeline.TestPipeline.test_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.098s
+
+OK
+test_bad_fold_counts (test_ml_readiness.TestReadiness.test_bad_fold_counts) ... ok
+test_candidate_remains_closed (test_ml_readiness.TestReadiness.test_candidate_remains_closed) ... ok
+test_ci_no_attestation (test_ml_readiness.TestReadiness.test_ci_no_attestation) ... ok
+test_ci_partial (test_ml_readiness.TestReadiness.test_ci_partial) ... ok
+test_ci_patch_idempotent (test_ml_readiness.TestReadiness.test_ci_patch_idempotent) ... ok
+test_ci_wrong_anchor (test_ml_readiness.TestReadiness.test_ci_wrong_anchor) ... ok
+test_ci_wrong_branch (test_ml_readiness.TestReadiness.test_ci_wrong_branch) ... ok
+test_duplicate (test_ml_readiness.TestReadiness.test_duplicate) ... ok
+test_explicit_attestation_narrow_scope (test_ml_readiness.TestReadiness.test_explicit_attestation_narrow_scope) ... ok
+test_group_overlap (test_ml_readiness.TestReadiness.test_group_overlap) ... ok
+test_holdout (test_ml_readiness.TestReadiness.test_holdout) ... ok
+test_inner_leakage (test_ml_readiness.TestReadiness.test_inner_leakage) ... ok
+test_missing_inner (test_ml_readiness.TestReadiness.test_missing_inner) ... ok
+test_mutation_blocks (test_ml_readiness.TestReadiness.test_mutation_blocks) ... ok
+test_open_policy (test_ml_readiness.TestReadiness.test_open_policy) ... ok
+test_smoke_count (test_ml_readiness.TestReadiness.test_smoke_count) ... ok
+test_smoke_duplicate (test_ml_readiness.TestReadiness.test_smoke_duplicate) ... ok
+test_smoke_unknown_feature (test_ml_readiness.TestReadiness.test_smoke_unknown_feature) ... ok
+test_smoke_valid (test_ml_readiness.TestReadiness.test_smoke_valid) ... ok
+test_smoke_wrong_scale (test_ml_readiness.TestReadiness.test_smoke_wrong_scale) ... ok
+test_split_hash (test_ml_readiness.TestReadiness.test_split_hash) ... ok
+test_valid_split (test_ml_readiness.TestReadiness.test_valid_split) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.024s
+
+OK

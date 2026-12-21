@@ -1,0 +1,25 @@
+test_class_balance (test_grouped_splits.TestGroupedSplits.test_class_balance) ... ok
+test_contract_mutation (test_grouped_splits.TestGroupedSplits.test_contract_mutation) ... ok
+test_count_reconciliation (test_grouped_splits.TestGroupedSplits.test_count_reconciliation) ... ok
+test_duplicate_municipality (test_grouped_splits.TestGroupedSplits.test_duplicate_municipality) ... ok
+test_fold_without_class (test_grouped_splits.TestGroupedSplits.test_fold_without_class) ... ok
+test_imbalance_blocked (test_grouped_splits.TestGroupedSplits.test_imbalance_blocked) ... ok
+test_inner_outer_leakage (test_grouped_splits.TestGroupedSplits.test_inner_outer_leakage) ... ok
+test_invalid_counts (test_grouped_splits.TestGroupedSplits.test_invalid_counts) ... ok
+test_map_extra (test_grouped_splits.TestGroupedSplits.test_map_extra) ... ok
+test_map_invalid_fold (test_grouped_splits.TestGroupedSplits.test_map_invalid_fold) ... ok
+test_map_missing (test_grouped_splits.TestGroupedSplits.test_map_missing) ... ok
+test_municipality_id_invalid (test_grouped_splits.TestGroupedSplits.test_municipality_id_invalid) ... ok
+test_nested_coverage (test_grouped_splits.TestGroupedSplits.test_nested_coverage) ... ok
+test_real_scale_synthetic (test_grouped_splits.TestGroupedSplits.test_real_scale_synthetic) ... ok
+test_reproducibility_input_order (test_grouped_splits.TestGroupedSplits.test_reproducibility_input_order) ... ok
+test_single_class (test_grouped_splits.TestGroupedSplits.test_single_class) ... ok
+test_sql_aggregate_on_sqlite (test_grouped_splits.TestGroupedSplits.test_sql_aggregate_on_sqlite) ... ok
+test_too_few_groups (test_grouped_splits.TestGroupedSplits.test_too_few_groups) ... ok
+test_unknown_label_detected (test_grouped_splits.TestGroupedSplits.test_unknown_label_detected) ... ok
+test_wrong_year (test_grouped_splits.TestGroupedSplits.test_wrong_year) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.273s
+
+OK

@@ -75,3 +75,36 @@ jobs:
               -p "$teste" \
               -v
           done
+
+      - name: Construir imagem ML (Etapa 08)
+        run: docker build -f Dockerfile.ml -t pipeline-testes-ml:ci .
+
+      - name: Validar dependencias ML
+        run: |
+          docker run --rm --network none \
+            --entrypoint python \
+            pipeline-testes-ml:ci \
+            -m pip check
+
+      - name: Executar testes ML isolados
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_grouped_splits.py \
+            test_experimental_features.py \
+            test_ml_preprocessing_pipeline.py \
+            test_ml_readiness.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes-ml:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done

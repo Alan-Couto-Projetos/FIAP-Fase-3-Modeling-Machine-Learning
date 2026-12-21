@@ -1,0 +1,22 @@
+test_build (test_experimental_features.TestFeatures.test_build) ... ok
+test_configs (test_experimental_features.TestFeatures.test_configs) ... ok
+test_context (test_experimental_features.TestFeatures.test_context) ... ok
+test_extra (test_experimental_features.TestFeatures.test_extra) ... ok
+test_inf (test_experimental_features.TestFeatures.test_inf) ... ok
+test_masks (test_experimental_features.TestFeatures.test_masks) ... ok
+test_ratio (test_experimental_features.TestFeatures.test_ratio) ... ok
+test_target (test_experimental_features.TestFeatures.test_target) ... ok
+test_year (test_experimental_features.TestFeatures.test_year) ... ok
+test_zero (test_experimental_features.TestFeatures.test_zero) ... ok
+test_clone (test_ml_preprocessing_pipeline.TestPipeline.test_clone) ... ok
+test_constant (test_ml_preprocessing_pipeline.TestPipeline.test_constant) ... ok
+test_drop_target (test_ml_preprocessing_pipeline.TestPipeline.test_drop_target) ... ok
+test_impute (test_ml_preprocessing_pipeline.TestPipeline.test_impute) ... ok
+test_no_leakage (test_ml_preprocessing_pipeline.TestPipeline.test_no_leakage) ... ok
+test_no_scale (test_ml_preprocessing_pipeline.TestPipeline.test_no_scale) ... ok
+test_scale (test_ml_preprocessing_pipeline.TestPipeline.test_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.113s
+
+OK
