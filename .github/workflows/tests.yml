@@ -108,3 +108,27 @@ jobs:
               -p "$teste" \
               -v
           done
+
+      - name: Executar testes de modelagem (Etapa 09)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_ml_baseline.py \
+            test_ml_logistic.py \
+            test_ml_random_forest.py \
+            test_ml_gradient_boosting.py \
+            test_ml_modeling_audit.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes-ml:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done

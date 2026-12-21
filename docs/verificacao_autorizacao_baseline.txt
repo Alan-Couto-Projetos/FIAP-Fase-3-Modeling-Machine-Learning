@@ -1,0 +1,10 @@
+MANIFESTO REAL: SHA256 E ESCOPO APROVADOS
+SHA256: f6420d629be7781ca5a01e4d20c014d36b786c92c824beddc483db32f34b2abb
+Commit: 7a3fc7da981d16fe5d4a7ede7f6828d50d918ef7
+CI: aprovado declarado pelo usuario; sem verificacao remota
+Seis fontes anteriores recuperadas: hashes equivalentes LF/CRLF
+REFERENCIA TEORICA a partir das contagens publicadas dos folds (nao execucao real):
+Log loss OOF: 0.6790161768121598
+Brier: 0.24296784224214693
+ROC AUC agrupada: 0.49999187571492454
+Nenhuma consulta ao Parquet real; gate completo e baseline real pendentes no repositorio.

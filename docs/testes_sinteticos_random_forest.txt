@@ -1,0 +1,58 @@
+test_bad_grid (test_ml_random_forest.TestForest.test_bad_grid) ... ok
+test_bootstrap_disabled (test_ml_random_forest.TestForest.test_bootstrap_disabled) ... ok
+test_determinism (test_ml_random_forest.TestForest.test_determinism) ... ok
+test_extreme_probabilities (test_ml_random_forest.TestForest.test_extreme_probabilities) ... ok
+test_invalid_loss (test_ml_random_forest.TestForest.test_invalid_loss) ... ok
+test_invalid_params (test_ml_random_forest.TestForest.test_invalid_params) ... ok
+test_invalid_weight (test_ml_random_forest.TestForest.test_invalid_weight) ... ok
+test_loss_matches_baseline_evaluator (test_ml_random_forest.TestForest.test_loss_matches_baseline_evaluator) ... ok
+test_nonfinite (test_ml_random_forest.TestForest.test_nonfinite) ... ok
+test_single_class (test_ml_random_forest.TestForest.test_single_class) ... ok
+test_tie (test_ml_random_forest.TestForest.test_tie) ... ok
+test_weighted_equivalence (test_ml_random_forest.TestForest.test_weighted_equivalence) ... ok
+test_all_configurations (test_ml_random_forest.TestNested.test_all_configurations) ... A_contextual | fold 0: log_loss=0.67926392 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 1: log_loss=0.67690607 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 2: log_loss=0.67927475 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.005}
+A_contextual | fold 3: log_loss=0.68133707 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 4: log_loss=0.68230899 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+B_enriquecida | fold 0: log_loss=0.68019666 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+B_enriquecida | fold 1: log_loss=0.67808517 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+B_enriquecida | fold 2: log_loss=0.67632987 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.005}
+B_enriquecida | fold 3: log_loss=0.68258115 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+B_enriquecida | fold 4: log_loss=0.68703939 | {'max_depth': 6, 'min_weight_fraction_leaf': 0.005}
+C_sensibilidade | fold 0: log_loss=0.68019666 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+C_sensibilidade | fold 1: log_loss=0.67808517 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+C_sensibilidade | fold 2: log_loss=0.67632987 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.005}
+C_sensibilidade | fold 3: log_loss=0.68258115 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+C_sensibilidade | fold 4: log_loss=0.68703939 | {'max_depth': 6, 'min_weight_fraction_leaf': 0.005}
+ok
+test_gate_before_io (test_ml_random_forest.TestNested.test_gate_before_io) ... ok
+test_inner_overlap_blocks (test_ml_random_forest.TestNested.test_inner_overlap_blocks) ... ok
+test_logistic_receipt_before_io (test_ml_random_forest.TestNested.test_logistic_receipt_before_io) ... ok
+test_outer_labels_do_not_tune (test_ml_random_forest.TestNested.test_outer_labels_do_not_tune) ... A_contextual | fold 0: log_loss=0.68012256 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 1: log_loss=0.68604588 | {'max_depth': 6, 'min_weight_fraction_leaf': 0.005}
+A_contextual | fold 2: log_loss=0.67814366 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 3: log_loss=0.68197130 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 4: log_loss=0.68266902 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 0: log_loss=0.73796604 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 1: log_loss=0.68754567 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.005}
+A_contextual | fold 2: log_loss=0.68813036 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 3: log_loss=0.69277892 | {'max_depth': 9, 'min_weight_fraction_leaf': 0.02}
+A_contextual | fold 4: log_loss=0.68336097 | {'max_depth': 3, 'min_weight_fraction_leaf': 0.02}
+ok
+test_receipt_fold_reconciliation (test_ml_random_forest.TestNested.test_receipt_fold_reconciliation) ... ok
+test_receipt_groups_mutation (test_ml_random_forest.TestNested.test_receipt_groups_mutation) ... ok
+test_receipt_inner_loss_mutation (test_ml_random_forest.TestNested.test_receipt_inner_loss_mutation) ... ok
+test_receipt_outer_loss_mutation (test_ml_random_forest.TestNested.test_receipt_outer_loss_mutation) ... ok
+test_receipt_selection_mutation (test_ml_random_forest.TestNested.test_receipt_selection_mutation) ... ok
+test_all_constant (test_ml_random_forest.TestPreprocessing.test_all_constant) ... ok
+test_invalid_config (test_ml_random_forest.TestPreprocessing.test_invalid_config) ... ok
+test_no_scaling_and_complete (test_ml_random_forest.TestPreprocessing.test_no_scaling_and_complete) ... ok
+test_null_validation (test_ml_random_forest.TestPreprocessing.test_null_validation) ... ok
+test_overlap (test_ml_random_forest.TestPreprocessing.test_overlap) ... ok
+test_train_only_constant (test_ml_random_forest.TestPreprocessing.test_train_only_constant) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 11.132s
+
+OK
