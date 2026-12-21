@@ -1,0 +1,60 @@
+test_determinism (test_ml_gradient_boosting.TestBoosting.test_determinism) ... ok
+test_expanded_equivalence (test_ml_gradient_boosting.TestBoosting.test_expanded_equivalence) ... ok
+test_fractional_weight_blocks (test_ml_gradient_boosting.TestBoosting.test_fractional_weight_blocks) ... ok
+test_invalid_grid (test_ml_gradient_boosting.TestBoosting.test_invalid_grid) ... ok
+test_invalid_params (test_ml_gradient_boosting.TestBoosting.test_invalid_params) ... ok
+test_no_subsampling_or_early_stopping (test_ml_gradient_boosting.TestBoosting.test_no_subsampling_or_early_stopping) ... ok
+test_nonfinite_blocks (test_ml_gradient_boosting.TestBoosting.test_nonfinite_blocks) ... ok
+test_single_class_blocks (test_ml_gradient_boosting.TestBoosting.test_single_class_blocks) ... ok
+test_tie_rule (test_ml_gradient_boosting.TestBoosting.test_tie_rule) ... ok
+test_train_only_preprocess (test_ml_gradient_boosting.TestBoosting.test_train_only_preprocess) ... ok
+test_zero_weight_rows (test_ml_gradient_boosting.TestBoosting.test_zero_weight_rows) ... ok
+test_all_configurations (test_ml_gradient_boosting.TestNested.test_all_configurations) ... A_contextual | fold 0: log_loss=0.67724966 | {'max_depth': 2, 'learning_rate': 0.05}
+A_contextual | fold 1: log_loss=0.67738561 | {'max_depth': 2, 'learning_rate': 0.05}
+A_contextual | fold 2: log_loss=0.67426885 | {'max_depth': 3, 'learning_rate': 0.05}
+A_contextual | fold 3: log_loss=0.67986106 | {'max_depth': 2, 'learning_rate': 0.05}
+A_contextual | fold 4: log_loss=0.67907421 | {'max_depth': 3, 'learning_rate': 0.05}
+B_enriquecida | fold 0: log_loss=0.67731223 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 1: log_loss=0.67726190 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 2: log_loss=0.67400960 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 3: log_loss=0.68017073 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 4: log_loss=0.67918404 | {'max_depth': 3, 'learning_rate': 0.05}
+C_sensibilidade | fold 0: log_loss=0.67731223 | {'max_depth': 2, 'learning_rate': 0.05}
+C_sensibilidade | fold 1: log_loss=0.67726190 | {'max_depth': 2, 'learning_rate': 0.05}
+C_sensibilidade | fold 2: log_loss=0.67400960 | {'max_depth': 2, 'learning_rate': 0.05}
+C_sensibilidade | fold 3: log_loss=0.68017073 | {'max_depth': 2, 'learning_rate': 0.05}
+C_sensibilidade | fold 4: log_loss=0.67918404 | {'max_depth': 3, 'learning_rate': 0.05}
+ok
+test_forest_receipt_before_io (test_ml_gradient_boosting.TestNested.test_forest_receipt_before_io) ... ok
+test_gate_before_io (test_ml_gradient_boosting.TestNested.test_gate_before_io) ... ok
+test_inner_overlap_blocks (test_ml_gradient_boosting.TestNested.test_inner_overlap_blocks) ... ok
+test_no_external_labels_in_selection (test_ml_gradient_boosting.TestNested.test_no_external_labels_in_selection) ... B_enriquecida | fold 0: log_loss=0.67743473 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 1: log_loss=0.67730340 | {'max_depth': 3, 'learning_rate': 0.05}
+B_enriquecida | fold 2: log_loss=0.67403685 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 3: log_loss=0.68012226 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 4: log_loss=0.67890376 | {'max_depth': 3, 'learning_rate': 0.05}
+B_enriquecida | fold 0: log_loss=0.74049338 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 1: log_loss=0.68159952 | {'max_depth': 2, 'learning_rate': 0.05}
+B_enriquecida | fold 2: log_loss=0.68036045 | {'max_depth': 3, 'learning_rate': 0.05}
+B_enriquecida | fold 3: log_loss=0.68267811 | {'max_depth': 3, 'learning_rate': 0.05}
+B_enriquecida | fold 4: log_loss=0.68202813 | {'max_depth': 3, 'learning_rate': 0.05}
+ok
+test_receipt_confusion_mutation (test_ml_gradient_boosting.TestNested.test_receipt_confusion_mutation) ... ok
+test_receipt_fold_mutation (test_ml_gradient_boosting.TestNested.test_receipt_fold_mutation) ... ok
+test_receipt_loss_mutation (test_ml_gradient_boosting.TestNested.test_receipt_loss_mutation) ... ok
+test_receipt_mass_mutation (test_ml_gradient_boosting.TestNested.test_receipt_mass_mutation) ... ok
+test_receipt_selection_mutation (test_ml_gradient_boosting.TestNested.test_receipt_selection_mutation) ... ok
+test_receipt_valid (test_ml_gradient_boosting.TestNested.test_receipt_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.696s
+
+OK
+
+Verificacoes adicionais (fora do unittest):
+- Recibo real Random Forest anterior: SHA256, hashes de codigo e folds reconciliados
+  com os recibos baseline, logistica e divisoes fornecidos.
+- Um ajuste em escala sintetica: treino 3892 municipios, validacao 979,
+  29 atributos, massa treino 1199918, 64 arvores, profundidade maxima 3.
+  Tempo observado 3,30 segundos no ambiente de entrega. Priors ponderados
+  e massa por arvore aprovados. Nenhum dado real usado no ajuste.

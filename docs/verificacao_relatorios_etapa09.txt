@@ -1,0 +1,19 @@
+SHA256 APROVADO: reports/analytics/modelagem/baseline_2023_7543a642b51048a8bc63cb6749f595e3.json 72fee1255fb786b757fb33eea71d7a3327128429d1718fa2bf19852f62e93e6c
+SHA256 APROVADO: reports/analytics/modelagem/logistica_2023_592884fa4c584c96bed44aac60464865.json cf6f4200e9e67b4130a43e24124675d9a0bfa43151663b56fba009340bcbe950
+SHA256 APROVADO: reports/analytics/modelagem/random_forest_2023_aea01eb5f69b4878ba5aad89490d6c26.json e5b8cc3860745fd479ec0b5164695ee36a2afb783a6de6fd70966b5d997bfcad
+SHA256 APROVADO: reports/analytics/modelagem/gradient_boosting_2023_766ee91913a3413ab8774a4b9d329e86.json 92de709e31c3626febf018ed632897c6dfb2b0930be104fcf9229922ebff7656
+SHA256 APROVADO: splits 16a0a5efe4a45ae5048361dc7125fdac25a067d4e65eb36eece5f20026958e29
+Relatorios reconciliados: 4 | linhas comparativas: 10
+baseline sem_preditores 0.679016176812
+logistica A_contextual 0.690060829909
+logistica B_enriquecida 0.676496583382
+logistica C_sensibilidade 0.675393656164
+random_forest A_contextual 0.667123602812
+random_forest B_enriquecida 0.665149561587
+random_forest C_sensibilidade 0.665603457351
+gradient_boosting A_contextual 0.667848198972
+gradient_boosting B_enriquecida 0.666238830715
+gradient_boosting C_sensibilidade 0.665803268789
+Ordenacao preliminar B e baseline: [{'modelo': 'random_forest', 'log_loss_oof': 0.665149561587464}, {'modelo': 'gradient_boosting', 'log_loss_oof': 0.6662388307153709}, {'modelo': 'logistica', 'log_loss_oof': 0.6764965833820644}, {'modelo': 'baseline', 'log_loss_oof': 0.6790161768121598}]
+Escopo: recibos enviados pelo usuario e splits; sem leitura de parquet ou fit de modelos.
+Gate completo, hashes operacionais, regressao acumulada e CI remoto: pendentes no repositorio.

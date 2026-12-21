@@ -1,0 +1,26 @@
+test_aggregate_equals_expanded (test_ml_baseline.TestBaseline.test_aggregate_equals_expanded) ... ok
+test_bad_prior (test_ml_baseline.TestBaseline.test_bad_prior) ... ok
+test_constant_metrics (test_ml_baseline.TestBaseline.test_constant_metrics) ... ok
+test_counts_changed (test_ml_baseline.TestBaseline.test_counts_changed) ... ok
+test_invalid_validation (test_ml_baseline.TestBaseline.test_invalid_validation) ... ok
+test_map_missing (test_ml_baseline.TestBaseline.test_map_missing) ... ok
+test_municipal_weighting (test_ml_baseline.TestBaseline.test_municipal_weighting) ... ok
+test_nested_oof (test_ml_baseline.TestBaseline.test_nested_oof) ... ok
+test_no_overlap (test_ml_baseline.TestBaseline.test_no_overlap) ... ok
+test_prior (test_ml_baseline.TestBaseline.test_prior) ... ok
+test_reconcile_actual_map (test_ml_baseline.TestBaseline.test_reconcile_actual_map) ... ok
+test_train_prior_independent_of_val (test_ml_baseline.TestBaseline.test_train_prior_independent_of_val) ... ok
+test_authorization_blocks_training (test_ml_baseline.TestGate.test_authorization_blocks_training) ... ok
+test_checkout_line_endings (test_ml_baseline.TestGate.test_checkout_line_endings) ... ok
+test_ci_claim (test_ml_baseline.TestGate.test_ci_claim) ... ok
+test_closed_gate (test_ml_baseline.TestGate.test_closed_gate) ... ok
+test_code_inventory (test_ml_baseline.TestGate.test_code_inventory) ... ok
+test_gate_hash_before_further_io (test_ml_baseline.TestGate.test_gate_hash_before_further_io) ... ok
+test_holdout_rejected (test_ml_baseline.TestGate.test_holdout_rejected) ... ok
+test_prospective_rejected (test_ml_baseline.TestGate.test_prospective_rejected) ... ok
+test_valid_gate (test_ml_baseline.TestGate.test_valid_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.525s
+
+OK

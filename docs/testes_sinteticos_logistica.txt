@@ -1,0 +1,36 @@
+test_context_conflict (test_ml_logistic.TestContext.test_context_conflict) ... ok
+test_duplicate (test_ml_logistic.TestContext.test_duplicate) ... ok
+test_negative (test_ml_logistic.TestContext.test_negative) ... ok
+test_nonfinite (test_ml_logistic.TestContext.test_nonfinite) ... ok
+test_null (test_ml_logistic.TestContext.test_null) ... ok
+test_percentage (test_ml_logistic.TestContext.test_percentage) ... ok
+test_projection_and_configs (test_ml_logistic.TestContext.test_projection_and_configs) ... ok
+test_source_order (test_ml_logistic.TestContext.test_source_order) ... ok
+test_sql_projection (test_ml_logistic.TestContext.test_sql_projection) ... ok
+test_wrong_counts (test_ml_logistic.TestContext.test_wrong_counts) ... ok
+test_wrong_year (test_ml_logistic.TestContext.test_wrong_year) ... ok
+test_zero_denominator (test_ml_logistic.TestContext.test_zero_denominator) ... ok
+test_bad_baseline (test_ml_logistic.TestNested.test_bad_baseline) ... ok
+test_bad_baseline_inner (test_ml_logistic.TestNested.test_bad_baseline_inner) ... ok
+test_baseline_hash_blocks_before_read (test_ml_logistic.TestNested.test_baseline_hash_blocks_before_read) ... ok
+test_baseline_reconciliation (test_ml_logistic.TestNested.test_baseline_reconciliation) ... ok
+test_gate_blocks_before_read (test_ml_logistic.TestNested.test_gate_blocks_before_read) ... ok
+test_nested_all_configs (test_ml_logistic.TestNested.test_nested_all_configs) ... ok
+test_outer_label_isolation (test_ml_logistic.TestNested.test_outer_label_isolation) ... ok
+test_selection_invalid (test_ml_logistic.TestNested.test_selection_invalid) ... ok
+test_selection_tie (test_ml_logistic.TestNested.test_selection_tie) ... ok
+test_all_constant (test_ml_logistic.TestWeighted.test_all_constant) ... ok
+test_constant_train_only (test_ml_logistic.TestWeighted.test_constant_train_only) ... ok
+test_convergence_failure (test_ml_logistic.TestWeighted.test_convergence_failure) ... ok
+test_expanded_equivalence (test_ml_logistic.TestWeighted.test_expanded_equivalence) ... ok
+test_no_overlap (test_ml_logistic.TestWeighted.test_no_overlap) ... ok
+test_no_unknown_c (test_ml_logistic.TestWeighted.test_no_unknown_c) ... ok
+test_nonfinite_validation (test_ml_logistic.TestWeighted.test_nonfinite_validation) ... ok
+test_unknown_config (test_ml_logistic.TestWeighted.test_unknown_config) ... ok
+test_validation_does_not_adjust (test_ml_logistic.TestWeighted.test_validation_does_not_adjust) ... ok
+test_zero_class_weight_row (test_ml_logistic.TestWeighted.test_zero_class_weight_row) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 16.382s
+
+OK

@@ -1,0 +1,23 @@
+test_ci_additive (test_ml_modeling_audit.TestCI.test_ci_additive) ... ok
+test_ci_idempotent_crlf (test_ml_modeling_audit.TestCI.test_ci_idempotent_crlf) ... ok
+test_ci_unknown_rejected (test_ml_modeling_audit.TestCI.test_ci_unknown_rejected) ... ok
+test_gate_blocks_before_io (test_ml_modeling_audit.TestCI.test_gate_blocks_before_io) ... ok
+test_regression_failed (test_ml_modeling_audit.TestCI.test_regression_failed) ... ok
+test_auc_domain (test_ml_modeling_audit.TestReceipt.test_auc_domain) ... ok
+test_baseline_prior_mutation (test_ml_modeling_audit.TestReceipt.test_baseline_prior_mutation) ... ok
+test_baseline_valid_without_fit (test_ml_modeling_audit.TestReceipt.test_baseline_valid_without_fit) ... ok
+test_boost_feature_mask (test_ml_modeling_audit.TestReceipt.test_boost_feature_mask) ... ok
+test_boost_inner_loss (test_ml_modeling_audit.TestReceipt.test_boost_inner_loss) ... ok
+test_boost_prior (test_ml_modeling_audit.TestReceipt.test_boost_prior) ... ok
+test_boost_selection (test_ml_modeling_audit.TestReceipt.test_boost_selection) ... ok
+test_boost_valid (test_ml_modeling_audit.TestReceipt.test_boost_valid) ... ok
+test_brier_mutation (test_ml_modeling_audit.TestReceipt.test_brier_mutation) ... ok
+test_confusion_mutation (test_ml_modeling_audit.TestReceipt.test_confusion_mutation) ... ok
+test_municipal_rmse_mutation (test_ml_modeling_audit.TestReceipt.test_municipal_rmse_mutation) ... ok
+test_quantiles_mutation (test_ml_modeling_audit.TestReceipt.test_quantiles_mutation) ... ok
+test_summary_mutation (test_ml_modeling_audit.TestReceipt.test_summary_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.312s
+
+OK
