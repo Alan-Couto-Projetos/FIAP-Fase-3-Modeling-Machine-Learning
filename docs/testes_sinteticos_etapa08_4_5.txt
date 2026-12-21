@@ -1,0 +1,27 @@
+test_bad_fold_counts (test_ml_readiness.TestReadiness.test_bad_fold_counts) ... ok
+test_candidate_remains_closed (test_ml_readiness.TestReadiness.test_candidate_remains_closed) ... ok
+test_ci_no_attestation (test_ml_readiness.TestReadiness.test_ci_no_attestation) ... ok
+test_ci_partial (test_ml_readiness.TestReadiness.test_ci_partial) ... ok
+test_ci_patch_idempotent (test_ml_readiness.TestReadiness.test_ci_patch_idempotent) ... ok
+test_ci_wrong_anchor (test_ml_readiness.TestReadiness.test_ci_wrong_anchor) ... ok
+test_ci_wrong_branch (test_ml_readiness.TestReadiness.test_ci_wrong_branch) ... ok
+test_duplicate (test_ml_readiness.TestReadiness.test_duplicate) ... ok
+test_explicit_attestation_narrow_scope (test_ml_readiness.TestReadiness.test_explicit_attestation_narrow_scope) ... ok
+test_group_overlap (test_ml_readiness.TestReadiness.test_group_overlap) ... ok
+test_holdout (test_ml_readiness.TestReadiness.test_holdout) ... ok
+test_inner_leakage (test_ml_readiness.TestReadiness.test_inner_leakage) ... ok
+test_missing_inner (test_ml_readiness.TestReadiness.test_missing_inner) ... ok
+test_mutation_blocks (test_ml_readiness.TestReadiness.test_mutation_blocks) ... ok
+test_open_policy (test_ml_readiness.TestReadiness.test_open_policy) ... ok
+test_smoke_count (test_ml_readiness.TestReadiness.test_smoke_count) ... ok
+test_smoke_duplicate (test_ml_readiness.TestReadiness.test_smoke_duplicate) ... ok
+test_smoke_unknown_feature (test_ml_readiness.TestReadiness.test_smoke_unknown_feature) ... ok
+test_smoke_valid (test_ml_readiness.TestReadiness.test_smoke_valid) ... ok
+test_smoke_wrong_scale (test_ml_readiness.TestReadiness.test_smoke_wrong_scale) ... ok
+test_split_hash (test_ml_readiness.TestReadiness.test_split_hash) ... ok
+test_valid_split (test_ml_readiness.TestReadiness.test_valid_split) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.045s
+
+OK

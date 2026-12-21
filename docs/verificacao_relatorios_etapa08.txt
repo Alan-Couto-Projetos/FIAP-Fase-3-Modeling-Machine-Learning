@@ -1,0 +1,6 @@
+SHA256 OK: contrato_modelagem_53d9b21aed0f492d9c9ab54b9581b715.json 48080be457f28dcf3da1de3c171c7c8eee6ff34fca4080f2f9cbd392f99b16bf
+SHA256 OK: divisoes_agrupadas_2023_4d65d780949342a2a867c6bb45015c14.json 16a0a5efe4a45ae5048361dc7125fdac25a067d4e65eb36eece5f20026958e29
+SHA256 OK: preprocessamento_2023_80d1d588a4a54902906af78a8b513035.json 2e5416b7d0a59c9fed925cdd13d9c81a1ca2c41391685c8b4a8717ae6a3788de
+REPORT VALIDATION OK: 5 external, 15 internal, 6 smoke
+Expected regression: 20 modules; 238 tests
+Metadata-only audit; real Parquet, historical files and .venv validation not performed in delivery environment.
