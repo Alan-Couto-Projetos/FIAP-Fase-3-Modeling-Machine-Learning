@@ -132,3 +132,28 @@ jobs:
               -p "$teste" \
               -v
           done
+
+      - name: Executar testes de avaliacao temporal (Etapa 10)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_ml_optimization.py \
+            test_ml_freeze.py \
+            test_ml_holdout.py \
+            test_ml_holdout_recovery.py \
+            test_ml_holdout_final.py \
+            test_ml_temporal_audit.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes-ml:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done

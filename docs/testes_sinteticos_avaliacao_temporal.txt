@@ -1,0 +1,23 @@
+test_attempt_not_reused (test_ml_holdout.TestHoldout.test_attempt_not_reused) ... ok
+test_conflicting_context (test_ml_holdout.TestHoldout.test_conflicting_context) ... ok
+test_duplicate (test_ml_holdout.TestHoldout.test_duplicate) ... ok
+test_gate_failure_before_read (test_ml_holdout.TestHoldout.test_gate_failure_before_read) ... ok
+test_invalid_authorization_before_io (test_ml_holdout.TestHoldout.test_invalid_authorization_before_io) ... ok
+test_invalid_target (test_ml_holdout.TestHoldout.test_invalid_target) ... ok
+test_metadata_only (test_ml_holdout.TestHoldout.test_metadata_only) ... ok
+test_model_invalid_probabilities (test_ml_holdout.TestHoldout.test_model_invalid_probabilities) ... ok
+test_null_context (test_ml_holdout.TestHoldout.test_null_context) ... ok
+test_order_invariant (test_ml_holdout.TestHoldout.test_order_invariant) ... ok
+test_partial_null (test_ml_holdout.TestHoldout.test_partial_null) ... ok
+test_preflight_no_holdout (test_ml_holdout.TestHoldout.test_preflight_no_holdout) ... ok
+test_real_synthetic_bundle_no_refit (test_ml_holdout.TestHoldout.test_real_synthetic_bundle_no_refit) ... ok
+test_same_features_as_development (test_ml_holdout.TestHoldout.test_same_features_as_development) ... ok
+test_score_frozen_prior_and_no_fit (test_ml_holdout.TestHoldout.test_score_frozen_prior_and_no_fit) ... ok
+test_wrong_year (test_ml_holdout.TestHoldout.test_wrong_year) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.474s
+
+OK
+PREFLIGHT APROVADO | HOLDOUT ANALITICO 2024 NAO LIDO | SEM TREINO
+RELATORIO: <MagicMock name='preflight_receipt()' id='140113500991568'>
