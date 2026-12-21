@@ -1,0 +1,17 @@
+test_baseline (test_ml_temporal_audit.TestTemporalAudit.test_baseline) ... ok
+test_ci (test_ml_temporal_audit.TestTemporalAudit.test_ci) ... ok
+test_confusion (test_ml_temporal_audit.TestTemporalAudit.test_confusion) ... ok
+test_gain (test_ml_temporal_audit.TestTemporalAudit.test_gain) ... ok
+test_hash (test_ml_temporal_audit.TestTemporalAudit.test_hash) ... ok
+test_markers (test_ml_temporal_audit.TestTemporalAudit.test_markers) ... ok
+test_metric (test_ml_temporal_audit.TestTemporalAudit.test_metric) ... ok
+test_municipal (test_ml_temporal_audit.TestTemporalAudit.test_municipal) ... ok
+test_prospective (test_ml_temporal_audit.TestTemporalAudit.test_prospective) ... ok
+test_recovery (test_ml_temporal_audit.TestTemporalAudit.test_recovery) ... ok
+test_refit (test_ml_temporal_audit.TestTemporalAudit.test_refit) ... ok
+test_valid (test_ml_temporal_audit.TestTemporalAudit.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.043s
+
+OK
