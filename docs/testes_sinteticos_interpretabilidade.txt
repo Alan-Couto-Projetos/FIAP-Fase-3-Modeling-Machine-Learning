@@ -1,0 +1,23 @@
+test_bad_columns (test_ml_interpretability.TestInterpretability.test_bad_columns) ... ok
+test_bad_group (test_ml_interpretability.TestInterpretability.test_bad_group) ... ok
+test_bad_probability (test_ml_interpretability.TestInterpretability.test_bad_probability) ... ok
+test_blocks (test_ml_interpretability.TestInterpretability.test_blocks) ... ok
+test_ci (test_ml_interpretability.TestInterpretability.test_ci) ... ok
+test_constant (test_ml_interpretability.TestInterpretability.test_constant) ... ok
+test_html (test_ml_interpretability.TestInterpretability.test_html) ... ok
+test_mdi_sum (test_ml_interpretability.TestInterpretability.test_mdi_sum) ... ok
+test_nan (test_ml_interpretability.TestInterpretability.test_nan) ... ok
+test_no_fit (test_ml_interpretability.TestInterpretability.test_no_fit) ... ok
+test_path_exact (test_ml_interpretability.TestInterpretability.test_path_exact) ... ok
+test_permutation_no_mutation (test_ml_interpretability.TestInterpretability.test_permutation_no_mutation) ... ok
+test_permutation_reproducible (test_ml_interpretability.TestInterpretability.test_permutation_reproducible) ... ok
+test_tampered_mdi (test_ml_interpretability.TestInterpretability.test_tampered_mdi) ... ok
+test_tampered_path (test_ml_interpretability.TestInterpretability.test_tampered_path) ... ok
+test_tampered_permutation (test_ml_interpretability.TestInterpretability.test_tampered_permutation) ... ok
+test_valid (test_ml_interpretability.TestInterpretability.test_valid) ... ok
+test_weighted_loss (test_ml_interpretability.TestInterpretability.test_weighted_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.361s
+
+OK
