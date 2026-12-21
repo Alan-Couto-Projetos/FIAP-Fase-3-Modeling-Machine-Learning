@@ -1,0 +1,25 @@
+test_bands_edges (test_ml_educational_risk.TestRisk.test_bands_edges) ... ok
+test_boundaries_invalid (test_ml_educational_risk.TestRisk.test_boundaries_invalid) ... ok
+test_ci (test_ml_educational_risk.TestRisk.test_ci) ... ok
+test_csv_roundtrip (test_ml_educational_risk.TestRisk.test_csv_roundtrip) ... ok
+test_expected_volume (test_ml_educational_risk.TestRisk.test_expected_volume) ... ok
+test_html (test_ml_educational_risk.TestRisk.test_html) ... ok
+test_invalid_key (test_ml_educational_risk.TestRisk.test_invalid_key) ... ok
+test_invalid_prob (test_ml_educational_risk.TestRisk.test_invalid_prob) ... ok
+test_missing_group (test_ml_educational_risk.TestRisk.test_missing_group) ... ok
+test_order_invariant (test_ml_educational_risk.TestRisk.test_order_invariant) ... ok
+test_rank_rate (test_ml_educational_risk.TestRisk.test_rank_rate) ... ok
+test_rank_volume (test_ml_educational_risk.TestRisk.test_rank_volume) ... ok
+test_risk (test_ml_educational_risk.TestRisk.test_risk) ... ok
+test_small_flag (test_ml_educational_risk.TestRisk.test_small_flag) ... ok
+test_summary (test_ml_educational_risk.TestRisk.test_summary) ... ok
+test_tamper_band (test_ml_educational_risk.TestRisk.test_tamper_band) ... ok
+test_tamper_class (test_ml_educational_risk.TestRisk.test_tamper_class) ... ok
+test_tamper_rank (test_ml_educational_risk.TestRisk.test_tamper_rank) ... ok
+test_tamper_risk (test_ml_educational_risk.TestRisk.test_tamper_risk) ... ok
+test_valid (test_ml_educational_risk.TestRisk.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.006s
+
+OK

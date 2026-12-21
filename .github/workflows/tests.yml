@@ -177,3 +177,23 @@ jobs:
               -p "$teste" \
               -v
           done
+
+      - name: Executar testes de risco educacional (Etapa 12)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_ml_educational_risk.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes-ml:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done
