@@ -277,3 +277,23 @@ jobs:
               -p "$teste" \
               -v
           done
+
+      - name: Executar testes de documentacao final (Etapa 17)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_project_documentation.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes-ml:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done

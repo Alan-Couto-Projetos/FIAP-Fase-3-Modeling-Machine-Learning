@@ -1,0 +1,25 @@
+test_bad_count (test_project_documentation.TestDocumentation.test_bad_count) ... ok
+test_bad_status (test_project_documentation.TestDocumentation.test_bad_status) ... ok
+test_changed_hash (test_project_documentation.TestDocumentation.test_changed_hash) ... ok
+test_ci (test_project_documentation.TestDocumentation.test_ci) ... ok
+test_ci_crlf (test_project_documentation.TestDocumentation.test_ci_crlf) ... ok
+test_ci_reject (test_project_documentation.TestDocumentation.test_ci_reject) ... ok
+test_hash (test_project_documentation.TestDocumentation.test_hash) ... ok
+test_holdout (test_project_documentation.TestDocumentation.test_holdout) ... ok
+test_inventory (test_project_documentation.TestDocumentation.test_inventory) ... ok
+test_log (test_project_documentation.TestDocumentation.test_log) ... ok
+test_manifest (test_project_documentation.TestDocumentation.test_manifest) ... ok
+test_prospective (test_project_documentation.TestDocumentation.test_prospective) ... ok
+test_readme_existing_marker (test_project_documentation.TestDocumentation.test_readme_existing_marker) ... ok
+test_readme_idempotent (test_project_documentation.TestDocumentation.test_readme_idempotent) ... ok
+test_readme_local_change (test_project_documentation.TestDocumentation.test_readme_local_change) ... ok
+test_readme_preserved (test_project_documentation.TestDocumentation.test_readme_preserved) ... ok
+test_refit (test_project_documentation.TestDocumentation.test_refit) ... ok
+test_render_importance (test_project_documentation.TestDocumentation.test_render_importance) ... ok
+test_render_metrics (test_project_documentation.TestDocumentation.test_render_metrics) ... ok
+test_render_wrong_counts (test_project_documentation.TestDocumentation.test_render_wrong_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK
