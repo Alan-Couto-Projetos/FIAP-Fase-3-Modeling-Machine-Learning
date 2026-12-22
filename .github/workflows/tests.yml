@@ -197,3 +197,23 @@ jobs:
               -p "$teste" \
               -v
           done
+
+      - name: Executar testes de agrupamento territorial (Etapa 13)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_ml_territorial_clusters.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes-ml:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done
