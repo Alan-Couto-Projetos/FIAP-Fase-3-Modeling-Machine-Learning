@@ -1,0 +1,25 @@
+test_bad_history (test_project_integrated_audit.TestIntegratedAudit.test_bad_history) ... ok
+test_bad_output (test_project_integrated_audit.TestIntegratedAudit.test_bad_output) ... ok
+test_changed_freeze (test_project_integrated_audit.TestIntegratedAudit.test_changed_freeze) ... ok
+test_changed_model (test_project_integrated_audit.TestIntegratedAudit.test_changed_model) ... ok
+test_ci (test_project_integrated_audit.TestIntegratedAudit.test_ci) ... ok
+test_ci_reject (test_project_integrated_audit.TestIntegratedAudit.test_ci_reject) ... ok
+test_conflicting_inventory (test_project_integrated_audit.TestIntegratedAudit.test_conflicting_inventory) ... ok
+test_gain (test_project_integrated_audit.TestIntegratedAudit.test_gain) ... ok
+test_hash_failure (test_project_integrated_audit.TestIntegratedAudit.test_hash_failure) ... ok
+test_hash_success (test_project_integrated_audit.TestIntegratedAudit.test_hash_success) ... ok
+test_holdout_reread (test_project_integrated_audit.TestIntegratedAudit.test_holdout_reread) ... ok
+test_log_count (test_project_integrated_audit.TestIntegratedAudit.test_log_count) ... ok
+test_new_inference (test_project_integrated_audit.TestIntegratedAudit.test_new_inference) ... ok
+test_pins (test_project_integrated_audit.TestIntegratedAudit.test_pins) ... ok
+test_prospective (test_project_integrated_audit.TestIntegratedAudit.test_prospective) ... ok
+test_refit (test_project_integrated_audit.TestIntegratedAudit.test_refit) ... ok
+test_threshold (test_project_integrated_audit.TestIntegratedAudit.test_threshold) ... ok
+test_valid_temporal (test_project_integrated_audit.TestIntegratedAudit.test_valid_temporal) ... ok
+test_valid_viz (test_project_integrated_audit.TestIntegratedAudit.test_valid_viz) ... ok
+test_year (test_project_integrated_audit.TestIntegratedAudit.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK

@@ -257,3 +257,23 @@ jobs:
               -p "$teste" \
               -v
           done
+
+      - name: Executar testes de validacao integrada (Etapa 16)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for teste in \
+            test_project_integrated_audit.py
+          do
+            echo "Executando: $teste"
+
+            docker run --rm \
+              --network none \
+              --entrypoint python \
+              pipeline-testes-ml:ci \
+              -m unittest discover \
+              -s tests \
+              -p "$teste" \
+              -v
+          done
