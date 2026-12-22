@@ -1,0 +1,25 @@
+test_accuracy (test_ml_visualization.TestDashboard.test_accuracy) ... ok
+test_chain (test_ml_visualization.TestDashboard.test_chain) ... ok
+test_ci (test_ml_visualization.TestDashboard.test_ci) ... ok
+test_ci_reject (test_ml_visualization.TestDashboard.test_ci_reject) ... ok
+test_cluster_volume (test_ml_visualization.TestDashboard.test_cluster_volume) ... ok
+test_confusion (test_ml_visualization.TestDashboard.test_confusion) ... ok
+test_count (test_ml_visualization.TestDashboard.test_count) ... ok
+test_duplicate (test_ml_visualization.TestDashboard.test_duplicate) ... ok
+test_escape (test_ml_visualization.TestDashboard.test_escape) ... ok
+test_gain (test_ml_visualization.TestDashboard.test_gain) ... ok
+test_holdout (test_ml_visualization.TestDashboard.test_holdout) ... ok
+test_nonfinite (test_ml_visualization.TestDashboard.test_nonfinite) ... ok
+test_prospective (test_ml_visualization.TestDashboard.test_prospective) ... ok
+test_render_sections (test_ml_visualization.TestDashboard.test_render_sections) ... ok
+test_risk_total (test_ml_visualization.TestDashboard.test_risk_total) ... ok
+test_risk_weight (test_ml_visualization.TestDashboard.test_risk_weight) ... ok
+test_scenario (test_ml_visualization.TestDashboard.test_scenario) ... ok
+test_scenario_group (test_ml_visualization.TestDashboard.test_scenario_group) ... ok
+test_valid (test_ml_visualization.TestDashboard.test_valid) ... ok
+test_year (test_ml_visualization.TestDashboard.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK
